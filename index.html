@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma — Gradient Studio</title>
+<meta name="description" content="Create grainy abstract wallpapers, customize the colors and export your own high-resolution PNG.">
+<link rel="stylesheet" href="style.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./" class="brand" aria-label="Forma home"><svg viewBox="0 0 40 40" width="36" height="36" fill="currentColor"><path d="M1 36 14 9Q17 2 25 3L12 30Q9 37 1 36M13 36 26 9Q29 2 37 3L24 30Q21 37 13 36M25 36 36 13Q43 37 25 36"/></svg>Forma</a>
+<nav><button id="studio" class="active" data-icon="grid">Studio</button><button id="saved" data-icon="heart">Saved</button></nav>
+<button id="export" class="solid" data-icon="download">Export<span> PNG</span></button>
+</div></header>
+<main class="wrap">
+<section class="workspace">
+<div id="art">
+<canvas id="preview" aria-label="Live wallpaper preview"></canvas>
+<div class="top"><button id="save" data-icon="heart" aria-label="Save design"></button><button id="full" data-icon="full" aria-label="Expand preview"></button></div>
+<div class="bottom"><div><small id="number"></small><h1></h1></div><button data-icon="left" id="prev" aria-label="Previous preset"></button><button data-icon="right" id="next" aria-label="Next preset"></button></div>
+</div>
+<aside>
+<div class="row"><h2>Customize</h2><button id="reset" data-icon="reset">Reset</button></div>
+<div class="row palette"><b>Color palette</b><button id="mix" data-icon="shuffle" aria-label="Shuffle colors" title="Shuffle colors"></button></div>
+<div id="colors"></div>
+<div id="controls"></div>
+<button id="random" data-icon="dice">Randomize</button>
+</aside>
+</section>
+<section id="gallery">
+<div class="row"><h2 id="heading">Explore presets</h2><div class="paging"><button data-icon="left" id="back" aria-label="Scroll left"></button><button data-icon="right" id="forward" aria-label="Scroll right"></button></div></div>
+<div id="list"></div>
+</section>
+</main>
+<dialog><form method="dialog"><div class="row"><h2>Export PNG</h2><button aria-label="Close" data-icon="close"></button></div>
+<label for="size">Image size</label><select id="size"><option value="1920">Full HD · 1920 × 1080</option><option value="2560">QHD · 2560 × 1440</option><option value="3840">4K · 3840 × 2160</option><option value="1080">Phone · 1080 × 1920</option><option value="2048">Square · 2048 × 2048</option></select>
+<button class="solid" type="button" id="download" data-icon="download">Download PNG</button></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>
